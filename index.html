@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>دُجى ورُدن: متجرين عبايات</title>
+<meta name="claude:search" content="Two complete Arabic abaya storefront designs side by side, with a bar on top that switches between them. Duja is a dark burgundy velvet store where a moving light reveals embroidery. Rudn is a bright colour-led store where each garment repaints the page. Both have product pages, cart, checkout, orders and wishlist.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{display:grid;grid-template-rows:auto 1fr;height:100dvh;background:#d9dadb;font:400 15px/1.5 "IBM Plex Sans Arabic",system-ui,sans-serif;color:#15171a;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;padding:7px 18px;z-index:2;min-height:62px}
+.top p{margin:0;flex:1}.tabs{display:flex;gap:6px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button:focus-visible{outline:2px solid #15171a;outline-offset:2px}
+.tabs button{height:48px;min-width:132px;padding:0 24px;font-size:27px;line-height:1;border-radius:6px;opacity:.5;transition:opacity .25s,box-shadow .25s}
+#t-duja{background:#4a1220;color:#f6e7e0;font-family:"Aref Ruqaa",serif;font-weight:700}#t-rudn{background:#c9d8b0;color:#15171a;font-family:"Reem Kufi",sans-serif;font-weight:700}
+.tabs button[aria-selected=true]{opacity:1;box-shadow:0 0 0 2px #fff,0 0 0 4px #15171a}.tabs button:hover{opacity:1}
+.dev{flex:1;display:flex;justify-content:end;gap:4px}.dev button{min-height:44px;padding:0 16px;border-radius:6px}.dev button[aria-pressed=true]{background:#e9eaeb;font-weight:600}
+main{position:relative;min-height:0}iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;clip-path:inset(0);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
+iframe.under{z-index:0}iframe.over{z-index:1}iframe.gone{visibility:hidden}iframe.from-r{clip-path:inset(0 0 0 100%)}iframe.from-l{clip-path:inset(0 100% 0 0)}
+.phone iframe{width:min(390px,100%);height:min(844px,100% - 24px);inset:12px 0 auto;margin-inline:auto;border-radius:26px;clip-path:inset(0 round 26px)}
+@media(max-width:760px){.top{justify-content:center;padding:6px 10px;min-height:0}.top p,.dev{display:none}.tabs{width:100%}.tabs button{flex:1;min-width:0;height:44px;font-size:24px}}
+@media(prefers-reduced-motion:reduce){iframe{transition:none}}
+</style></head>
+<body><div class="top"><p>قارني المتجرين واختاري واحد</p><div class="tabs" role="tablist" aria-label="المتجر"><button role="tab" id="t-duja" aria-controls="f-duja">دُجى</button><button role="tab" id="t-rudn" aria-controls="f-rudn">رُدن</button></div><div class="dev" aria-label="مقاس العرض"><button data-dev="" aria-pressed="true">كمبيوتر</button><button data-dev="phone" aria-pressed="false">جوال</button></div></div>
+<main><iframe id="f-duja" title="متجر دُجى" class="gone"></iframe><iframe id="f-rudn" title="متجر رُدن" class="gone"></iframe></main>
+<script>{
+const ids=['duja','rudn'],$=i=>document.getElementById(i);let cur=null;
+const load=i=>{const f=$('f-'+i);if(!f.getAttribute('src'))f.src=i+'/index.html'};
+const tell=()=>ids.forEach(i=>$('f-'+i).contentWindow?.postMessage(i===cur?'store:show':'store:hide','*'));
+ids.forEach(i=>$('f-'+i).addEventListener('load',tell));
+function show(id){if(id===cur)return;const f=$('f-'+id),old=cur&&$('f-'+cur);load(id);
+ ids.forEach(i=>{$('t-'+i).setAttribute('aria-selected',i===id);$('t-'+i).tabIndex=i===id?0:-1});
+ if(!old){f.className='over'}else{const side=id==='duja'?'from-r':'from-l';old.className='under';f.style.transition='none';f.className='over '+side;f.offsetWidth;f.style.transition='';f.classList.remove(side);
+  clearTimeout(show.t);show.t=setTimeout(()=>{ids.forEach(i=>{if(i!==cur)$('f-'+i).className='gone'})},750)}
+ cur=id;tell();try{history.replaceState(null,'','#'+id)}catch{}}
+ids.forEach((i,n)=>{$('t-'+i).onclick=()=>show(i);$('t-'+i).onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const o=ids[1-n];show(o);$('t-'+o).focus()}}});
+document.querySelectorAll('[data-dev]').forEach(b=>b.onclick=()=>{document.body.className=b.dataset.dev;document.querySelectorAll('[data-dev]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const want=()=>ids.includes(location.hash.slice(1))?location.hash.slice(1):null;
+addEventListener('hashchange',()=>{const w=want();if(w)show(w)});show(want()||'duja');
+addEventListener('load',()=>setTimeout(()=>ids.forEach(load),1200));
+}</script></body></html>

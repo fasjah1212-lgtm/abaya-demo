@@ -1,0 +1,41 @@
+/* رُدن: brand layer. */
+@property --look{syntax:"<color>";inherits:true;initial-value:#c9d8b0}
+:root{--look:#c9d8b0;--rd-ink:#15171a;--alex:"Alexandria",system-ui,sans-serif;--kufi:"Reem Kufi","Alexandria",sans-serif;transition:--look .7s ease}
+/* buttons: a sleeve. Dark arm, a gap, then a flared cuff in the abaya's own colour */
+:root{--cuff:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 76' preserveAspectRatio='none'%3E%3Cpath d='M56 10C36 10 24 7 9 0C-3 22-3 54 9 76C24 69 36 66 56 66Z'/%3E%3C/svg%3E")}
+.rd-btn,.btn,.rd-sleeve .go{--cw:56px;position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:10px calc(var(--cw) + 24px) 10px 28px;padding-inline:30px calc(var(--cw) + 24px);background:none;border:0;border-radius:28px 0 0 28px;border-start-start-radius:28px;border-end-start-radius:28px;border-start-end-radius:0;border-end-end-radius:0;color:#fff;font:600 16px/1.4 var(--alex);white-space:nowrap;transition:none}
+.rd-btn::before,.btn::before,.rd-sleeve .go::before{content:"";position:absolute;z-index:-1;inset-block:0;inset-inline:0 calc(var(--cw) + 3px);background:var(--rd-ink);border-start-start-radius:28px;border-end-start-radius:28px;transition:background .3s}
+.rd-btn::after,.btn::after,.rd-sleeve .go::after{content:"";position:absolute;z-index:-1;inset-block:-9px;inset-inline-end:0;width:var(--cw);background:var(--cuff-c,var(--deep,#8a2740));-webkit-mask:var(--cuff) center/100% 100% no-repeat;mask:var(--cuff) center/100% 100% no-repeat;transform-origin:100% 50%;transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+.rd-btn .i,.btn .i,.rd-sleeve .go .i{position:absolute;inset-inline-end:17px;top:calc(50% - 10px);width:20px;height:20px;color:#fff;transition:translate .35s cubic-bezier(.2,.8,.2,1)}
+.rd-btn:hover,.btn:hover{background:none;color:#fff}
+.rd-btn:hover::before,.btn:hover::before,.rd-sleeve:hover .go::before{background:var(--cuff-c,var(--deep,#8a2740))}
+.rd-btn:hover::after,.btn:hover::after,.rd-sleeve:hover .go::after{transform:scale(1.14,1.22)}.rd-btn:hover .i,.btn:hover .i,.rd-sleeve:hover .go .i{translate:-4px 0}
+.rd-h{font:800 clamp(34px,5.4vw,76px)/1.38 var(--alex);margin:0}
+/* looks: the garment sets the page colour */
+.rd-looks{position:relative;background:var(--look);height:min(100svh,920px);min-height:640px;overflow:hidden;color:var(--deep);touch-action:pan-y;user-select:none}
+.rd-look{position:absolute;inset:0;transition:visibility .7s;visibility:hidden}.rd-look.on{visibility:visible}
+.rd-word{position:absolute;inset-inline:0;top:50%;translate:0 -74%;text-align:center;font:900 clamp(110px,min(var(--fs,27vw),50vh),470px)/1.15 var(--alex);white-space:nowrap;color:var(--deep);margin:0;opacity:0;transform:translateX(calc(var(--dir,0)*-14%));transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .45s}
+.rd-look.on .rd-word{opacity:1}
+.rd-look img{position:absolute;bottom:var(--b,0);left:50%;height:var(--h,86%);width:auto;max-width:none;transform:translateX(calc(-50% + var(--dir,0)*-60vw));transition:transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none;filter:drop-shadow(0 24px 30px rgb(0 0 0/.16))}
+.rd-look-info{position:absolute;bottom:44px;inset-inline-start:max(28px,4vw);max-width:290px;display:grid;gap:12px;justify-items:start;color:var(--rd-ink);opacity:0;transition:opacity .4s}.rd-look.on .rd-look-info{opacity:1;transition-delay:.25s}
+.rd-look-info b{font:700 22px/1.5 var(--alex)}.rd-look-info p{margin:0;line-height:1.75}.rd-look-info .p{font:700 26px/1.4 var(--alex)}
+.rd-rail{position:absolute;z-index:3;bottom:44px;inset-inline-end:max(28px,4vw);display:grid;grid-template-columns:repeat(3,74px);gap:10px}
+.rd-rail button{height:74px;border-radius:50%;overflow:hidden;background:var(--c);border:3px solid #fff;padding:0;cursor:pointer;position:relative;transition:transform .3s,border-color .3s}.rd-rail button[aria-selected=true]{border-color:var(--rd-ink);transform:scale(1.08)}.rd-rail img{--sz:330%;position:absolute;left:50%;top:50%;height:var(--sz,290%);width:auto;max-width:none;transform:translate(calc(var(--sx)*-1),calc(var(--sy)*-1))}
+/* sleeve index */
+.rd-sleeves{background:#fff;color:var(--rd-ink);padding-block:clamp(60px,8vw,120px) 0}.rd-sleeves>header{width:min(1320px,100% - 40px);margin:0 auto 36px;display:flex;justify-content:space-between;align-items:end;gap:20px 60px;flex-wrap:wrap}.rd-sleeves>header p{margin:0;max-width:36ch;font-size:18px}
+.rd-sleeve{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 34vw;align-items:center;gap:24px;border-top:1px solid #15171a;height:168px;overflow:hidden;background:linear-gradient(var(--c),var(--c)) left/34vw 100% no-repeat;padding-inline-start:max(20px,calc((100% - 1320px)/2));transition:background-size .6s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1)}
+.rd-sleeve b{font:800 clamp(28px,3.8vw,54px)/1.3 var(--alex)}.rd-sleeve b small{display:block;margin-top:8px;font:500 17px/1.6 var(--alex)}.rd-sleeve .go{--cuff-c:var(--d);justify-self:start}.rd-sleeve i{position:relative;display:block;height:100%;overflow:hidden}.rd-sleeve img{position:absolute;left:50%;top:50%;height:var(--sz,290%);width:auto;max-width:none;transform:translate(calc(var(--sx)*-1),calc(var(--sy)*-1))}
+@media(hover:hover){.rd-sleeve:hover{background-size:100% 100%;height:260px}}.rd-sleeve:focus-visible{background-size:100% 100%;outline-offset:-4px}
+/* wind feature */
+.rd-wind{background:#f0c4ca;color:#6f1f33;position:relative;overflow:hidden;min-height:min(94vh,860px);display:grid;align-items:center}
+.rd-wind img{position:absolute;left:2%;top:7%;height:108%;width:auto;max-width:none}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.rd-wind img{animation:rdwind linear both;animation-timeline:view()}@keyframes rdwind{from{transform:translateX(-24%)}to{transform:translateX(16%)}}}}
+.rd-wind>div{width:min(1320px,100% - 40px);margin-inline:auto;position:relative}.rd-wind>div>div{max-width:560px;display:grid;gap:20px;justify-items:start}.rd-wind p{font-size:18px;max-width:38ch;margin:0;line-height:1.8}
+/* six colours that sign the footer */
+.rd-stripes{display:flex;height:22px}.rd-stripes i{flex:1}
+@media(max-width:800px){
+.rd-looks{height:min(100svh,820px);min-height:620px}.rd-word{top:27%;translate:0 -64%;font-size:clamp(90px,var(--fsm,38vw),230px)}.rd-look img{height:calc(var(--h,86%)*.72);bottom:auto;top:calc(14% + var(--mt,0%))}
+.rd-look-info{inset-inline:0;bottom:0;max-width:none;background:#fff;padding:92px 20px 22px;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}.rd-look-info p{display:none}.rd-look-info .p{font-size:20px;justify-self:end}.rd-look-info .rd-btn{grid-column:1/-1;width:100%;justify-content:center;margin-top:8px}
+.rd-rail{bottom:138px;inset-inline:0;display:flex;overflow-x:auto;padding:8px 20px;scrollbar-width:none;gap:8px;justify-content:safe center}.rd-rail button{flex:0 0 52px;height:52px}
+.rd-sleeve{grid-template-columns:minmax(0,1fr) 42vw;height:132px;background-size:42vw 100%;gap:12px}.rd-sleeve .go{display:none}.rd-sleeve b small{font-size:15px}
+.rd-wind{display:block;min-height:0;padding-block:40px 48px}.rd-wind img{position:relative;left:-4%;top:0;height:520px;margin-bottom:26px}}
